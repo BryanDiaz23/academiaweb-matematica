@@ -9,6 +9,29 @@ hacia `main` que no actualizan este archivo, y el workflow *Release* publica la 
 
 ## [Sin publicar]
 
+## [2.1.0] - 2026-11-01
+
+Mejoras de la página pública y del rendimiento para la presentación del APF3.
+
+### Agregado
+- **Centro de ayuda en la página principal** (RFC-2026-006): sección *¿Tienes dudas? Te ayudamos* con
+  preguntas frecuentes en acordeón (respondidas por el mismo motor del asistente, con precios y horarios reales)
+  y el catálogo público de la mesa de ayuda con prioridad y plazo máximo de atención de cada solicitud.
+- **Página pública de estado del servicio** `/estado` (RFC-2026-006): health check con tiempo de respuesta, comprobación de la base de datos,
+  versión y commit desplegados de la API y de la web, compromisos del SLA (disponibilidad, p95, ventana de mantenimiento, RTO)
+  y tiempos de atención de la mesa de ayuda. Se actualiza cada minuto.
+- **Pie de página nuevo** con navegación, atención y el estado del servicio en vivo (versión desplegada y enlace a `/estado`).
+- Botón *Volver arriba* y desplazamiento suave sin que el encabezado fijo tape los títulos.
+- **Índices de rendimiento** (RFC-2026-005, Plan de Capacidad de la Semana 12): migración portable **V7** (índices de llaves foráneas
+  y `auditoria_accesos (evento, creado_en)`) y **V8** solo para PostgreSQL con índices funcionales `upper(username)` y `upper(email)`,
+  que evitan el recorrido completo de `usuarios` en cada petición autenticada.
+- 5 pruebas nuevas del front-end (WEB-F01…F05).
+
+### Cambiado
+- Menú superior: resalta la sección visible (scroll spy), ya no parte los textos en dos líneas y pasa a menú desplegable por debajo de 1280 px.
+- El perfil `prod` carga también `classpath:db/vendor/postgresql` (migraciones propias de PostgreSQL).
+- La versión de la web (package.json) se publica en la compilación para validar cada despliegue en `/estado`.
+
 ## [2.0.0] - 2026-10-23
 
 Versión final del APF3: gestión del servicio (solicitudes, cambios y capacidad).
