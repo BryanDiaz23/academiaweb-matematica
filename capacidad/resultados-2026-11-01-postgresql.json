@@ -1,0 +1,264 @@
+{
+  "url": "http://localhost:8081",
+  "rutas": [
+    "/api/public/health",
+    "/api/public/niveles",
+    "/api/public/horarios",
+    "/api/public/clases-recientes",
+    "/api/public/estadisticas",
+    "/api/alumno/matriculas",
+    "/api/alumno/clases"
+  ],
+  "escalones": [
+    {
+      "usuarios": 1,
+      "duracion_s": 15.0,
+      "peticiones": 1095,
+      "rps": 73.0,
+      "p50_ms": 10.5,
+      "p95_ms": 34.4,
+      "p99_ms": 50.8,
+      "max_ms": 295.8,
+      "promedio_ms": 13.6,
+      "errores": 0,
+      "errores_pct": 0.0,
+      "por_ruta": {
+        "/api/public/health": {
+          "peticiones": 157,
+          "p50_ms": 2.9,
+          "p95_ms": 8.2
+        },
+        "/api/public/niveles": {
+          "peticiones": 157,
+          "p50_ms": 11.4,
+          "p95_ms": 26.6
+        },
+        "/api/public/horarios": {
+          "peticiones": 157,
+          "p50_ms": 6.8,
+          "p95_ms": 18.0
+        },
+        "/api/public/clases-recientes": {
+          "peticiones": 156,
+          "p50_ms": 9.7,
+          "p95_ms": 21.4
+        },
+        "/api/public/estadisticas": {
+          "peticiones": 156,
+          "p50_ms": 9.9,
+          "p95_ms": 22.8
+        },
+        "/api/alumno/matriculas": {
+          "peticiones": 156,
+          "p50_ms": 18.0,
+          "p95_ms": 42.1
+        },
+        "/api/alumno/clases": {
+          "peticiones": 156,
+          "p50_ms": 22.2,
+          "p95_ms": 48.1
+        }
+      }
+    },
+    {
+      "usuarios": 5,
+      "duracion_s": 15.0,
+      "peticiones": 4913,
+      "rps": 327.3,
+      "p50_ms": 13.3,
+      "p95_ms": 32.6,
+      "p99_ms": 46.6,
+      "max_ms": 205.1,
+      "promedio_ms": 15.2,
+      "errores": 0,
+      "errores_pct": 0.0,
+      "por_ruta": {
+        "/api/public/health": {
+          "peticiones": 701,
+          "p50_ms": 3.1,
+          "p95_ms": 9.2
+        },
+        "/api/public/niveles": {
+          "peticiones": 702,
+          "p50_ms": 13.3,
+          "p95_ms": 23.0
+        },
+        "/api/public/horarios": {
+          "peticiones": 703,
+          "p50_ms": 7.8,
+          "p95_ms": 15.4
+        },
+        "/api/public/clases-recientes": {
+          "peticiones": 704,
+          "p50_ms": 12.8,
+          "p95_ms": 23.2
+        },
+        "/api/public/estadisticas": {
+          "peticiones": 703,
+          "p50_ms": 13.0,
+          "p95_ms": 23.4
+        },
+        "/api/alumno/matriculas": {
+          "peticiones": 700,
+          "p50_ms": 23.1,
+          "p95_ms": 40.2
+        },
+        "/api/alumno/clases": {
+          "peticiones": 700,
+          "p50_ms": 26.2,
+          "p95_ms": 44.5
+        }
+      }
+    },
+    {
+      "usuarios": 10,
+      "duracion_s": 15.0,
+      "peticiones": 5549,
+      "rps": 369.6,
+      "p50_ms": 23.9,
+      "p95_ms": 60.3,
+      "p99_ms": 83.1,
+      "max_ms": 257.5,
+      "promedio_ms": 27.0,
+      "errores": 0,
+      "errores_pct": 0.0,
+      "por_ruta": {
+        "/api/public/health": {
+          "peticiones": 791,
+          "p50_ms": 3.8,
+          "p95_ms": 12.1
+        },
+        "/api/public/niveles": {
+          "peticiones": 793,
+          "p50_ms": 23.7,
+          "p95_ms": 47.8
+        },
+        "/api/public/horarios": {
+          "peticiones": 793,
+          "p50_ms": 16.3,
+          "p95_ms": 42.8
+        },
+        "/api/public/clases-recientes": {
+          "peticiones": 794,
+          "p50_ms": 21.6,
+          "p95_ms": 47.8
+        },
+        "/api/public/estadisticas": {
+          "peticiones": 794,
+          "p50_ms": 21.9,
+          "p95_ms": 47.7
+        },
+        "/api/alumno/matriculas": {
+          "peticiones": 794,
+          "p50_ms": 38.1,
+          "p95_ms": 76.7
+        },
+        "/api/alumno/clases": {
+          "peticiones": 790,
+          "p50_ms": 42.4,
+          "p95_ms": 72.7
+        }
+      }
+    },
+    {
+      "usuarios": 25,
+      "duracion_s": 15.1,
+      "peticiones": 6300,
+      "rps": 418.0,
+      "p50_ms": 34.6,
+      "p95_ms": 172.6,
+      "p99_ms": 246.8,
+      "max_ms": 471.8,
+      "promedio_ms": 59.6,
+      "errores": 0,
+      "errores_pct": 0.0,
+      "por_ruta": {
+        "/api/public/health": {
+          "peticiones": 897,
+          "p50_ms": 3.6,
+          "p95_ms": 12.8
+        },
+        "/api/public/niveles": {
+          "peticiones": 901,
+          "p50_ms": 39.5,
+          "p95_ms": 161.5
+        },
+        "/api/public/horarios": {
+          "peticiones": 899,
+          "p50_ms": 37.3,
+          "p95_ms": 169.9
+        },
+        "/api/public/clases-recientes": {
+          "peticiones": 901,
+          "p50_ms": 40.2,
+          "p95_ms": 175.8
+        },
+        "/api/public/estadisticas": {
+          "peticiones": 901,
+          "p50_ms": 37.1,
+          "p95_ms": 169.4
+        },
+        "/api/alumno/matriculas": {
+          "peticiones": 901,
+          "p50_ms": 77.5,
+          "p95_ms": 194.7
+        },
+        "/api/alumno/clases": {
+          "peticiones": 900,
+          "p50_ms": 78.5,
+          "p95_ms": 196.8
+        }
+      }
+    },
+    {
+      "usuarios": 50,
+      "duracion_s": 15.1,
+      "peticiones": 7189,
+      "rps": 476.4,
+      "p50_ms": 30.4,
+      "p95_ms": 356.0,
+      "p99_ms": 531.8,
+      "max_ms": 1439.5,
+      "promedio_ms": 104.6,
+      "errores": 0,
+      "errores_pct": 0.0,
+      "por_ruta": {
+        "/api/public/health": {
+          "peticiones": 1023,
+          "p50_ms": 3.4,
+          "p95_ms": 10.5
+        },
+        "/api/public/niveles": {
+          "peticiones": 1030,
+          "p50_ms": 33.6,
+          "p95_ms": 360.1
+        },
+        "/api/public/horarios": {
+          "peticiones": 1028,
+          "p50_ms": 72.5,
+          "p95_ms": 366.3
+        },
+        "/api/public/clases-recientes": {
+          "peticiones": 1027,
+          "p50_ms": 68.2,
+          "p95_ms": 351.5
+        },
+        "/api/public/estadisticas": {
+          "peticiones": 1028,
+          "p50_ms": 74.1,
+          "p95_ms": 362.5
+        },
+        "/api/alumno/matriculas": {
+          "peticiones": 1028,
+          "p50_ms": 117.8,
+          "p95_ms": 386.7
+        },
+        "/api/alumno/clases": {
+          "peticiones": 1025,
+          "p50_ms": 117.8,
+          "p95_ms": 399.3
+        }
+      }
+    }
+  ]
+}
