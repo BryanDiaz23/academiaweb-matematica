@@ -12,6 +12,7 @@ const Aula = lazy(() => import('./pages/Aula'));
 const Admin = lazy(() => import('./pages/Admin'));
 const Familia = lazy(() => import('./pages/Familia'));
 const NotFound = lazy(() => import('./pages/NotFound'));
+const Estado = lazy(() => import('./pages/Estado'));
 const CambiarPasswordObligatorio = lazy(() => import('./pages/CambiarPasswordObligatorio'));
 
 export default function App() {
@@ -21,6 +22,7 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/estado" element={<Estado />} />
         <Route
           path="/aula"
           element={

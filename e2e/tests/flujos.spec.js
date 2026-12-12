@@ -38,6 +38,25 @@ test.describe('Visitante', () => {
     await expect(page.getByRole('heading', { name: 'Página no encontrada' })).toBeVisible();
   });
 
+  test('E2E-WEB-01 El centro de ayuda muestra preguntas frecuentes y el catálogo con su plazo @movil', async ({ page }) => {
+    const catalogo = page.waitForResponse((r) => r.url().includes('/api/public/catalogo-servicios') && r.status() === 200);
+    await page.goto('/#ayuda');
+    await catalogo;
+    const ayuda = page.locator('#ayuda');
+    await expect(ayuda.getByRole('heading', { name: 'Preguntas frecuentes' })).toBeVisible();
+    await ayuda.getByRole('button', { name: '¿Qué horarios hay?' }).click();
+    await expect(ayuda.getByText('Tenemos clases en vivo en estos turnos')).toBeVisible();
+    await expect(ayuda.getByText('Restablecer contraseña')).toBeVisible();
+    await expect(ayuda.getByText('Máx. 4 h')).toBeVisible();
+  });
+
+  test('E2E-WEB-02 La página /estado muestra el servicio operativo y la versión desplegada @movil', async ({ page }) => {
+    await page.goto('/estado');
+    await expect(page.getByText('Todos los servicios operativos')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Versión desplegada' })).toBeVisible();
+    await expect(page.getByText(/^v\d+\.\d+\.\d+$/).first()).toBeVisible();
+  });
+
   test('E2E-07 El asistente responde preguntas frecuentes con datos de la API y deriva a WhatsApp lo que no entiende @movil', async ({ page }) => {
     await page.goto('/');
     await page.getByRole('button', { name: 'Abrir el asistente de preguntas frecuentes' }).click();

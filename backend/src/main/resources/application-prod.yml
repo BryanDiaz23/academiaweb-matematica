@@ -11,6 +11,9 @@ spring:
       idle-timeout: 120000
       connection-timeout: 20000
       keepalive-time: 60000
+  flyway:
+    # Migraciones comunes + las propias de PostgreSQL (índices funcionales V8, RFC-2026-005)
+    locations: classpath:db/migration,classpath:db/vendor/postgresql
 
 server:
   forward-headers-strategy: framework   # respeta X-Forwarded-For/Proto del balanceador

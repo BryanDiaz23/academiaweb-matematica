@@ -65,6 +65,16 @@ flowchart LR
 | Apoderado (padre, madre o tutor) | Registrarse como apoderado · ver **solo a los hijos que el administrador le vincule** · informe de avance (porcentaje, clases vistas, minutos, última actividad, avance por nivel y por semana, alertas) · imprimir o guardar en PDF y descargar CSV · cambiar contraseña |
 | Administrador | Resumen del sistema · activar, renovar o anular matrículas · CRUD de clases grabadas · activar/desactivar y desbloquear usuarios · **restablecer contraseñas** (contraseña temporal con cambio obligatorio) · buscar y filtrar · atender solicitudes · bitácora de auditoría |
 
+### Versión 2.1.0 (APF3: mejoras de la página y rendimiento)
+
+- **Centro de ayuda** en la página principal (`#ayuda`): preguntas frecuentes con precios y horarios reales y el catálogo público
+  de la mesa de ayuda con la prioridad y el plazo máximo de atención de cada solicitud.
+- **Estado del servicio** en `/estado`: API, base de datos y web con su versión y commit, tiempo de respuesta frente al SLA,
+  compromisos del servicio y tiempos de atención. El pie de página muestra el estado en vivo y enlaza a esta página.
+- Menú que resalta la sección visible, botón *Volver arriba* y desplazamiento suave.
+- **Rendimiento:** migraciones V7 (índices de llaves foráneas, portable) y V8 (índices `upper(username)` / `upper(email)`, solo PostgreSQL,
+  cargada por el perfil `prod` desde `db/vendor/postgresql`).
+
 ### Versión 2.0.0 (APF3: gestión del servicio)
 
 - **Mesa de ayuda** (*Aula › Mesa de ayuda*, *Familia › Mesa de ayuda*, *Admin › Mesa de ayuda*): catálogo de 6 solicitudes de servicio
@@ -229,6 +239,7 @@ JWT_SECRET=$(openssl rand -base64 32) docker compose up --build
 
 ## Enlaces del proyecto
 
-- **Repositorio:** https://github.com/BryanDiaz23/matematica-sin-estres2
-- **Front-end en producción:** _completar tras el despliegue_ (p. ej. `https://mse-frontend.onrender.com`)
-- **API en producción:** _completar tras el despliegue_ (p. ej. `https://mse-backend.onrender.com/api/public/health`)
+- **Repositorio:** https://github.com/BryanDiaz23/academiaweb-matematica
+- **Front-end en producción (Render):** https://mse-frontend-bbxp.onrender.com · estado del servicio en `/estado`
+- **API en producción (Render):** https://mse-backend-bbxp.onrender.com/api/public/health
+- Si se vuelve a crear el Blueprint, Render puede asignar otro sufijo: actualizar estos enlaces y la variable `PROD_API_URL` del repositorio.

@@ -13,7 +13,7 @@
 
     <groupId>pe.matematicasinestres</groupId>
     <artifactId>matematica-sin-estres-api</artifactId>
-    <version>2.0.0</version>
+    <version>2.1.0</version>
     <name>Matemática Sin Estrés - API</name>
     <description>Back-end de la academia virtual Matemática Sin Estrés (Spring Boot + JPA + JWT)</description>
 

@@ -2,6 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Navegación por anclas: desplazamiento suave y sin que el encabezado fijo tape el título de la sección. */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
 /* Accesibilidad (ISO/IEC 25010 · Inclusividad): respeta la preferencia del sistema "reducir movimiento". */
 @media (prefers-reduced-motion: reduce) {
   *,
