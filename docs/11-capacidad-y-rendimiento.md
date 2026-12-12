@@ -71,3 +71,31 @@ para varios años.
 2. Al cierre de cada mes se ejecuta `python3 capacidad/carga.py --url https://mse-backend.onrender.com --escalones 1,5,10 --duracion 20`
    (fuera del horario de clases) y se comparan los resultados con esta línea base.
 3. Los cambios de plan se tramitan como **RFC normal** (componente *Infraestructura*).
+
+## Actualización v2.1.0 (01-11-2026): PostgreSQL 16 e índices V7/V8 (RFC-2026-005)
+
+**Hallazgo (Semana 12):** `findByUsernameIgnoreCase` genera `upper(username) = upper(?)`, que no usa el índice único de
+`username`. Como el filtro JWT busca al usuario en cada petición autenticada, cada una recorría la tabla completa.
+V7 (portable) agrega los índices de llaves foráneas que faltaban y V8 (solo PostgreSQL, perfil `prod`) los índices funcionales.
+
+`EXPLAIN ANALYZE` en PostgreSQL 16 local con 10 002 usuarios:
+
+| Consulta | Sin V8 | Con V8 |
+|----------|--------|--------|
+| Filtro JWT: `upper(username) = upper(?)` | Seq Scan · 2.6 ms | Index Scan · 0.06 ms |
+| Login: `upper(username) = ? OR upper(email) = ?` | Seq Scan · 5.1 ms | Bitmap Index Scan · 0.10 ms |
+
+**Prueba de carga repetida con la base real** (perfil `prod`, PostgreSQL 16, 10 002 usuarios, 1 vCPU con `taskset`, `-Xmx384m`,
+límite por IP desactivado). Resultados en `resultados-2026-11-01-postgresql.json`:
+
+| Usuarios | Pet./s | p50 (ms) | p95 (ms) | p99 (ms) | Errores |
+|---------:|-------:|---------:|---------:|---------:|--------:|
+| 1 | 73 | 10.5 | 34.4 | 50.8 | 0 % |
+| 5 | 327 | 13.3 | 32.6 | 46.6 | 0 % |
+| 10 | 370 | 23.9 | 60.3 | 83.1 | 0 % |
+| 25 | 418 | 34.6 | 172.6 | 246.8 | 0 % |
+| 50 | 476 | 30.4 | 356.0 | 531.8 | 0 % |
+
+Con PostgreSQL la capacidad de 1 vCPU baja a ≈ 475 pet/s (con H2 en memoria eran ≈ 900), porque cada consulta viaja a otro
+proceso. Aun así, la meta de la Semana 12 (80 TPS con p95 ≤ 500 ms) se cumple con amplio margen: a 330 pet/s el p95 es de 33 ms.
+Memoria residente máxima: 388 MB.
