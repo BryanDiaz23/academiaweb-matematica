@@ -33,6 +33,11 @@ import {
 import { api } from '../api/client';
 import { enlaceWhatsApp } from '../config';
 import ChatFlotante from '../components/ChatFlotante';
+import PreguntasFrecuentes from '../components/landing/PreguntasFrecuentes';
+import CentroAyuda from '../components/landing/CentroAyuda';
+import PiePagina from '../components/landing/PiePagina';
+import BotonSubir from '../components/landing/BotonSubir';
+import { SECCIONES_MENU, seccionActiva } from '../utils/landing';
 import { rutaInicioPorRol, useAuth } from '../context/AuthContext';
 import { formatearDuracion, formatearFecha, formatearPrecio } from '../utils/format';
 
@@ -119,6 +124,8 @@ export default function Home() {
   const [estadisticas, setEstadisticas] = useState(null);
   const [solicitud, setSolicitud] = useState(SOLICITUD_VACIA);
   const [estadoSolicitud, setEstadoSolicitud] = useState({ cargando: false, error: '', exito: '' });
+  const [catalogoServicios, setCatalogoServicios] = useState([]);
+  const [seccion, setSeccion] = useState(null);
 
   const generateWhatsAppLink = enlaceWhatsApp;
   const rutaCuenta = autenticado ? rutaInicioPorRol(usuario) : '/login';
@@ -131,7 +138,27 @@ export default function Home() {
     api('/api/public/horarios', { auth: false }).then((d) => activo && d?.length && setHorarios(d)).catch(() => {});
     api('/api/public/clases-recientes', { auth: false }).then((d) => activo && setClasesRecientes(d || [])).catch(() => {});
     api('/api/public/estadisticas', { auth: false }).then((d) => activo && setEstadisticas(d)).catch(() => {});
+    api('/api/public/catalogo-servicios', { auth: false }).then((d) => activo && setCatalogoServicios(d || [])).catch(() => {});
     return () => { activo = false; };
+  }, []);
+
+  // Menú con la sección visible resaltada (scroll spy)
+  useEffect(() => {
+    let pendiente = false;
+    const medir = () => {
+      pendiente = false;
+      const posiciones = SECCIONES_MENU.map(({ id }) => {
+        const el = document.getElementById(id);
+        return el ? { id, top: el.getBoundingClientRect().top } : null;
+      });
+      setSeccion(seccionActiva(posiciones, 140));
+    };
+    const alDesplazar = () => {
+      if (!pendiente) { pendiente = true; requestAnimationFrame(medir); }
+    };
+    medir();
+    window.addEventListener('scroll', alDesplazar, { passive: true });
+    return () => window.removeEventListener('scroll', alDesplazar);
   }, []);
 
   const levels = niveles.map((n) => {
@@ -270,7 +297,7 @@ export default function Home() {
               M
             </div>
             <div>
-              <span className="text-xl font-black tracking-tight text-slate-900 block leading-none">
+              <span className="text-xl font-black tracking-tight text-slate-900 block leading-none whitespace-nowrap">
                 Matemática <span className="text-indigo-600">Sin Estrés</span>
               </span>
               <span className="text-[10px] text-emerald-600 tracking-wider font-extrabold uppercase mt-1 block">
@@ -279,18 +306,20 @@ export default function Home() {
             </div>
           </div>
 
-          {/* NAVEGACIÓN */}
-          <nav className="hidden lg:flex items-center space-x-7 text-sm font-bold text-slate-600">
-            <a href="#niveles" className="hover:text-indigo-600 transition-colors">Niveles</a>
-            <a href="#metodo" className="hover:text-indigo-600 transition-colors">Metodología</a>
-            <a href="#horarios-precios" className="hover:text-indigo-600 transition-colors">Horarios y Precios</a>
-            <a href="#clases-grabadas" className="text-indigo-600 hover:text-indigo-700 flex items-center space-x-1.5 bg-indigo-50 px-3 py-1.5 rounded-full border border-indigo-200">
-              <Video className="w-4 h-4 text-indigo-600" />
-              <span>Clases Grabadas</span>
-            </a>
-            <a href="#como-funciona" className="hover:text-indigo-600 transition-colors">Cómo funciona</a>
-            <a href="#padres" className="hover:text-indigo-600 transition-colors">Para padres</a>
-            <Link to={rutaCuenta} className="text-slate-600 hover:text-indigo-600 flex items-center space-x-1.5">
+          {/* NAVEGACIÓN (resalta la sección visible) */}
+          <nav className="hidden xl:flex items-center gap-0.5 mx-4 text-sm font-bold text-slate-600" aria-label="Secciones de la página">
+            {SECCIONES_MENU.map((m) => (
+              <a
+                key={m.id}
+                href={`#${m.id}`}
+                aria-current={seccion === m.id ? 'true' : undefined}
+                className={`whitespace-nowrap px-2.5 py-2 rounded-full transition-colors ${seccion === m.id ? 'bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200' : 'hover:text-indigo-600 hover:bg-slate-50'}`}
+              >
+                {m.id === 'clases-grabadas' && <Video className="w-4 h-4 inline -mt-0.5 mr-1" />}
+                {m.texto}
+              </a>
+            ))}
+            <Link to={rutaCuenta} className="whitespace-nowrap ml-2 pl-3 border-l border-slate-200 text-slate-700 hover:text-indigo-600 flex items-center gap-1.5">
               {autenticado ? <LayoutDashboard className="w-4 h-4" /> : <LogIn className="w-4 h-4" />}
               <span>{textoCuenta}</span>
             </Link>
@@ -301,16 +330,16 @@ export default function Home() {
             href={generateWhatsAppLink("Matrícula Directa")}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center space-x-2 bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold px-6 py-3 rounded-full transition-all shadow-lg shadow-emerald-500/30 hover:scale-105"
+            className="hidden sm:inline-flex ml-auto xl:ml-3 mr-3 xl:mr-0 items-center space-x-2 whitespace-nowrap bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold px-5 py-3 rounded-full transition-all shadow-lg shadow-emerald-500/30 hover:scale-105"
           >
             <MessageCircle className="w-5 h-5 fill-current" />
-            <span>Inscribirme Ahora</span>
+            <span>Inscribirme<span className="xl:hidden"> Ahora</span></span>
           </a>
 
           {/* BOTÓN MENÚ MÓVIL */}
           <button 
             type="button"
-            className="lg:hidden text-slate-700 p-2 rounded-xl bg-slate-100 border border-slate-200"
+            className="xl:hidden text-slate-700 p-2 rounded-xl bg-slate-100 border border-slate-200"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label={isMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
             aria-expanded={isMenuOpen}
@@ -321,16 +350,20 @@ export default function Home() {
 
         {/* MENÚ MÓVIL */}
         {isMenuOpen && (
-          <div className="lg:hidden bg-white border-b border-slate-200 px-6 pt-4 pb-6 space-y-4 shadow-xl">
-            <a href="#niveles" onClick={() => setIsMenuOpen(false)} className="block font-bold text-slate-700 hover:text-indigo-600">Niveles</a>
-            <a href="#metodo" onClick={() => setIsMenuOpen(false)} className="block font-bold text-slate-700 hover:text-indigo-600">Metodología</a>
-            <a href="#horarios-precios" onClick={() => setIsMenuOpen(false)} className="block font-bold text-slate-700 hover:text-indigo-600">Horarios y Precios</a>
-            <a href="#clases-grabadas" onClick={() => setIsMenuOpen(false)} className="flex items-center space-x-2 font-black text-indigo-600 bg-indigo-50 p-2.5 rounded-xl border border-indigo-200">
-              <Video className="w-5 h-5" />
-              <span>Descargar Clases Grabadas</span>
-            </a>
-            <a href="#como-funciona" onClick={() => setIsMenuOpen(false)} className="block font-bold text-slate-700 hover:text-indigo-600">Cómo funciona</a>
-            <a href="#padres" onClick={() => setIsMenuOpen(false)} className="block font-bold text-slate-700 hover:text-indigo-600">Para padres</a>
+          <div className="xl:hidden bg-white border-b border-slate-200 px-6 pt-4 pb-6 space-y-4 shadow-xl">
+            {SECCIONES_MENU.map((m) => (
+              <a
+                key={m.id}
+                href={`#${m.id}`}
+                onClick={() => setIsMenuOpen(false)}
+                className={m.id === 'clases-grabadas'
+                  ? 'flex items-center space-x-2 font-black text-indigo-600 bg-indigo-50 p-2.5 rounded-xl border border-indigo-200'
+                  : 'block font-bold text-slate-700 hover:text-indigo-600'}
+              >
+                {m.id === 'clases-grabadas' && <Video className="w-5 h-5" />}
+                <span>{m.id === 'clases-grabadas' ? 'Descargar Clases Grabadas' : m.texto}</span>
+              </a>
+            ))}
             <Link
               to={rutaCuenta}
               onClick={() => setIsMenuOpen(false)}
@@ -844,6 +877,21 @@ export default function Home() {
         </div>
       </section>
 
+      {/* CENTRO DE AYUDA: preguntas frecuentes + catálogo de la mesa de ayuda con su SLA (v2.1) */}
+      <section id="ayuda" className="py-20 bg-slate-50 border-t border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1.5 rounded-full">Centro de ayuda</span>
+            <h2 className="text-3xl sm:text-4xl font-black text-slate-900 mt-4 mb-3">¿Tienes dudas? Te ayudamos</h2>
+            <p className="text-slate-600 font-medium">Resuelve tus preguntas al instante o registra una solicitud: cada pedido tiene un responsable y un plazo de atención.</p>
+          </div>
+          <div className="grid lg:grid-cols-2 gap-10 items-start">
+            <PreguntasFrecuentes niveles={niveles} horarios={horarios} enlaceWhatsApp={generateWhatsAppLink} />
+            <CentroAyuda catalogo={catalogoServicios} rutaCuenta={rutaCuenta} autenticado={autenticado} />
+          </div>
+        </div>
+      </section>
+
       {/* BANNER FINAL / LLAMADO A LA ACCIÓN */}
       <section className="py-16 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white">
         <div className="max-w-4xl mx-auto px-4 text-center">
@@ -865,17 +913,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FOOTER CLARO Y LIMPIO */}
-      <footer className="py-8 bg-white border-t border-slate-200 text-center text-xs font-semibold text-slate-500">
-        <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p>© 2026 Matemática Sin Estrés. Todos los derechos reservados.</p>
-          <div className="flex items-center space-x-4">
-            <a href="#clases-grabadas" className="text-indigo-600 hover:underline font-bold">Descargar Grabaciones</a>
-            <span>•</span>
-            <span className="text-indigo-600 font-bold">Clases virtuales interactivas para todo el Perú</span>
-          </div>
-        </div>
-      </footer>
+      {/* PIE DE PÁGINA con estado del servicio en vivo (v2.1) */}
+      <PiePagina enlaceWhatsApp={generateWhatsAppLink} horarios={horarios} />
+
+      <BotonSubir />
 
       {/* ASISTENTE FLOTANTE: preguntas frecuentes (deriva a WhatsApp cuando no sabe) */}
       <ChatFlotante niveles={niveles} horarios={horarios} />
